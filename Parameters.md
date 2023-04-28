@@ -1,10 +1,10 @@
 RADIAN is controlled via the `parameters.json` file, allowing for granular control of the generation process, including the spatial patterns being implemented and the metadata being added.
 
-## **Parameters**
+## **filename**
+The path of the polygon within which points are to be generated, given in GeoJSON format eg. *"scenarios/glasgow/2579.geojson"*
 
-`filename`: The path of the polygon within which points are to be generated, given in GeoJSON format eg. *"scenarios/glasgow/2579.geojson"*
-
-`total_pts`: The total number of points to be generated. The number of primary and secondary points is derived from this value based on the value of *ratio*
+## **total_pts**
+The total number of points to be generated. The number of primary and secondary points is derived from this value based on the value of *ratio*
 
 `gen_type`: This determines the type of *secondary* generation that should take place. The possible values are as follows:
    * 0 - No secondary generation
