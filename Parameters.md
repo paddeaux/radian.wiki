@@ -1,0 +1,33 @@
+RADIAN is controlled via the `parameters.json` file, allowing for granular control of the generation process, including the spatial patterns being implemented and the metadata being added.
+
+`filename`: The path of the polygon within which points are to be generated, given in GeoJSON format eg. *"scenarios/glasgow/2579.geojson"*
+`total_pts`:
+	"total_pts":400,
+	"gen_type":1,
+	"ratio":50,
+	"vor_num": 16,
+	"table_name":"osm_comparison_radian",
+	"default_vars" : false,
+	"rand_var_types" : ["ts", "int"],
+	"rand_var_names" : ["timestamp_one", "integer_one"],
+	"rand_var_params" : [["2022-01-01 00:00:00", "2022-12-31 23:59:59"],[1,999]],
+	"rand_centroid":false,
+	"int_range": [1,1000],
+	"string_len": 15,
+	"timestamp_range": ["2022-01-01 00:00:00", "2022-12-31 23:59:59"],
+	"to_sql":true,
+	"to_geojson":true,
+	"to_png":false,
+	"vor_to_geojson":true,
+	"vor_to_sql":false,
+	"png_filename":"",
+	"plot":false,
+	"breakdown":true,
+	"basemap": false,
+	"extra_var":true,
+	"extra_var_types" : ["str", "str"],
+	"extra_var_name":["var_string", "string_equal_dist"],
+	"extra_var_file":["restaurant.csv", "restaurant_no_weights.csv"],
+	"set_seed": false,
+	"seed" : 1878019349
+}
