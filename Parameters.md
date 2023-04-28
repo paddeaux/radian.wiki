@@ -1,9 +1,17 @@
 RADIAN is controlled via the `parameters.json` file, allowing for granular control of the generation process, including the spatial patterns being implemented and the metadata being added.
 
+## **Parameters**
+
 `filename`: The path of the polygon within which points are to be generated, given in GeoJSON format eg. *"scenarios/glasgow/2579.geojson"*
-`total_pts`:
-	"total_pts":400,
-	"gen_type":1,
+
+`total_pts`: The total number of points to be generated. The number of primary and secondary points is derived from this value based on the value of *ratio*
+
+`gen_type`: This determines the type of *secondary* generation that should take place. The possible values are as follows:
+   * 0 - No secondary generation
+   * 1 - Secondary generation with *equal* area polygons, and an equal number of points assigned to each.
+   * 2 - Secondary generation with *variable* area polygons, and an *equal number* of points assigned to each.
+   * 3 - Secondary generation with *variable* area polygons, and points are assigned to polygons based on their size.
+
 	"ratio":50,
 	"vor_num": 16,
 	"table_name":"osm_comparison_radian",
