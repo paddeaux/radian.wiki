@@ -1,7 +1,15 @@
 RADIAN is controlled via the `parameters.json` file, allowing for granular control of the generation process, including the spatial patterns being implemented and the metadata being added.
 
+# Generation
+
 ## **filename**
 The path of the polygon within which points are to be generated, given in GeoJSON format eg. *"scenarios/glasgow/2579.geojson"*
+
+## **set_seed**
+Boolean variable to use a set seed for generation
+
+## **seed**
+Seed value for random generation.
 
 ## **total_pts**
 The total number of points to be generated. The number of primary and secondary points is derived from this value based on the value of *ratio*
@@ -19,32 +27,10 @@ Given a value between 0 and 100, this alters the number of points assigned to th
 ## **vor_num**
 The number of voronoi polygons to be generated in the secondary generation phase.
 
+# Output
+
 ## **table_name**
 The name given to the resulting SQL table when the dataset is outputted to a PostgreSQL dump file.
-
-## **default_vars**
-Boolean value that includes the "default" variables in the dataset (true = yes, false = no)
-
-## **rand_var_types**
-List of additional variable types, including "ts" - timestamp, "int" - integer, "str" - string. E.g. ["ts", "int", "str"]
-
-## **rand_var_names**
-List of names for the additional variables as will appear in the outputted datasets. E.g. ["timestamp_one", "integer_one"]
-
-## **rand_var_params**
-List of ranges/parameters for the additional variables, given as ranges for timestamps and integers, and lengths for strings. E.g. [["2022-01-01 00:00:00", "2022-12-31 23:59:59"],[1,999], 25],
-
-## **rand_centroid"**
-Boolean value that determines if the original polygon centroid (**False**) is used in the creation of the primary generation buffers, or if a randomly generated "moving" centroid is used.
-
-## **int_range**
-To be removed
-
-## **string_len**
-To be removed
-
-## **timestamp_range**
-To be removed
 
 ## **to_sql**
 Boolean value used to output the dataset to a PostgreSQL dump file.
@@ -73,6 +59,23 @@ Boolean variable used to plot the primary/secondary breakdown and the voronoi bu
 ## **basemap**
 Boolean variable used to plot a contextily basemap under the data (doesn't appear when breakdown is used)
 
+# Additional Variables
+
+## **default_vars**
+Boolean value that includes the "default" variables in the dataset (true = yes, false = no)
+
+## **rand_var_types**
+List of additional variable types, including "ts" - timestamp, "int" - integer, "str" - string. E.g. ["ts", "int", "str"]
+
+## **rand_var_names**
+List of names for the additional variables as will appear in the outputted datasets. E.g. ["timestamp_one", "integer_one"]
+
+## **rand_var_params**
+List of ranges/parameters for the additional variables, given as ranges for timestamps and integers, and lengths for strings. E.g. [["2022-01-01 00:00:00", "2022-12-31 23:59:59"],[1,999], 25],
+
+## **rand_centroid"**
+Boolean value that determines if the original polygon centroid (**False**) is used in the creation of the primary generation buffers, or if a randomly generated "moving" centroid is used.
+
 ## **extra_var**
 Boolean variable used to include extra csv-based variables.
 
@@ -84,9 +87,3 @@ List of names given to each additional csv variable. E.g. ["var_string", "string
 
 ## **extra_var_file**
 List of filenames of the csv file(s) to be pulled from for the extra variables. E.g. ["restaurant.csv", "restaurant_no_weights.csv"]
-
-## **set_seed**
-Boolean variable to use a set seed for generation
-
-## **seed**
-Seed value for random generation.
