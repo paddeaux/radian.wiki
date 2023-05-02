@@ -73,7 +73,7 @@ List of names for the additional variables as will appear in the outputted datas
 ## **rand_var_params**
 List of ranges/parameters for the additional variables, given as ranges for timestamps and integers, and lengths for strings. E.g. [["2022-01-01 00:00:00", "2022-12-31 23:59:59"],[1,999], 25],
 
-## **rand_centroid"**
+## **rand_centroid**
 Boolean value that determines if the original polygon centroid (**False**) is used in the creation of the primary generation buffers, or if a randomly generated "moving" centroid is used.
 
 ## **extra_var**
