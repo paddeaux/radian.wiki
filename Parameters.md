@@ -61,17 +61,17 @@ Boolean variable used to plot a contextily basemap under the data (doesn't appea
 
 # Additional Variables
 
-## **default_vars**
+## **random_vars**
 Boolean value that includes the "default" variables in the dataset (true = yes, false = no)
 
-## **rand_var_types**
-List of additional variable types, including "ts" - timestamp, "int" - integer, "str" - string. E.g. ["ts", "int", "str"]
-
-## **rand_var_names**
-List of names for the additional variables as will appear in the outputted datasets. E.g. ["timestamp_one", "integer_one"]
-
-## **rand_var_params**
-List of ranges/parameters for the additional variables, given as ranges for timestamps and integers, and lengths for strings. E.g. [["2022-01-01 00:00:00", "2022-12-31 23:59:59"],[1,999], 25],
+## **random_var_dict**
+A list of dictionaries for adding randomly generated *integers, strings, and timestamps* to generated data. Each item in the list should be a dictionary, with the following keys:
+* type: specify the variable to be created, int/str/timestamp.
+* name: specify the name of the variable/column.
+* params: specify relevant parameter values:
+   * Integers: A range for the generated values, e.g. [0,10]
+   * Strings: An whole number length of the generated string.
+   * Timestamp: A range indicating the earliest, and latest timestamps possible, e.g. [2023-11-20 00:00:00, 2023-11-21 00:00:00] 
 
 ## **rand_centroid**
 Boolean value that determines if the original polygon centroid (**False**) is used in the creation of the primary generation buffers, or if a randomly generated "moving" centroid is used.
@@ -79,11 +79,8 @@ Boolean value that determines if the original polygon centroid (**False**) is us
 ## **extra_var**
 Boolean variable used to include extra csv-based variables.
 
-## **extra_var_types**
-List of types of the additional csv variables. E.g. ["str", "str"]
-
-## **extra_var_name**
-List of names given to each additional csv variable. E.g. ["var_string", "string_equal_dist"]
-
-## **extra_var_file**
-List of filenames of the csv file(s) to be pulled from for the extra variables. E.g. ["restaurant.csv", "restaurant_no_weights.csv"]
+## **extra_var_dict**
+A list of dictionaries for adding extra, csv-generated variables. Each item in the list should be a dictionary, with the following keys:
+* type: Str for strings, int for integers.
+* name: Name of the variable/column.
+* source: Directory of the .csv file being used for this variable.
